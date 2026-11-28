@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Add New Book</h2>
+
+<form action="/save" method="post">
+
+    Title: <input type="text" name="title"><br>
+    Author: <input type="text" name="author"><br>
+    Edition: <input type="number" name="edition"><br>
+    Publication: <input type="text" name="publication"><br>
+    Price: <input type="number" name="price"><br>
+
+    <button type="submit">Save</button>
+
+</form>
+
+</body>
+</html>

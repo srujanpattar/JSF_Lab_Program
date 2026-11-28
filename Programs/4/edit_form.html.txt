@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Edit Book</h2>
+
+<form action="/save" method="post" th:object="${book}">
+
+    <input type="hidden" th:field="*{id}">
+
+    Title: <input type="text" th:field="*{title}"><br>
+    Author: <input type="text" th:field="*{author}"><br>
+    Edition: <input type="number" th:field="*{edition}"><br>
+    Publication: <input type="text" th:field="*{publication}"><br>
+    Price: <input type="number" th:field="*{price}"><br>
+
+    <button type="submit">Save</button>
+
+</form>
+
+</body>
+</html>

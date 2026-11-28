@@ -1,0 +1,13 @@
+
+<%@ page import="com.studentcrud.StudentDAO" %>
+<%
+String rollNo = request.getParameter("rollNo");
+if (rollNo != null) {
+    StudentDAO dao = new StudentDAO();
+    dao.deleteStudent(Integer.parseInt(rollNo));
+    out.println("Student deleted successfully.");
+}
+%>
+<br>
+<a href="viewStudents.jsp">View Students</a>
+

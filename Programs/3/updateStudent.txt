@@ -1,0 +1,49 @@
+
+<%@ page import="com.studentcrud.Student, com.studentcrud.StudentDAO" %>
+
+<%
+StudentDAO dao = new StudentDAO();
+int rollNo = Integer.parseInt(request.getParameter("rollNo"));
+Student student = new Student();
+
+for (Student s : dao.getAllStudents()) {
+    if (s.getRollNo() == rollNo) {
+        student = s;
+        break;
+    }
+}
+
+if (request.getParameter("name") != null) {
+    student.setName(request.getParameter("name"));
+    student.setEmail(request.getParameter("email"));
+    student.setAge(Integer.parseInt(request.getParameter("age")));
+
+    dao.updateStudent(student);
+    out.println("Student updated successfully.");
+}
+%>
+
+<html>
+<body>
+
+<h2>Update Student</h2>
+
+<form>
+    Name:
+    <input type="text" name="name" value="<%= student.getName() %>" required><br><br>
+
+    Email:
+    <input type="email" name="email" value="<%= student.getEmail() %>" required><br><br>
+
+    Age:
+    <input type="number" name="age" value="<%= student.getAge() %>" required><br><br>
+
+    <input type="hidden" name="rollNo" value="<%= student.getRollNo() %>">
+    <input type="submit" value="Update Student">
+</form>
+
+<br>
+<a href="viewStudents.jsp">View Students</a>
+
+</body>
+</html>
